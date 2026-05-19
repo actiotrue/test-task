@@ -39,14 +39,14 @@ async def run_seed() -> None:
             logger.info("Данные уже существуют, пропускаем запись")
             return
 
-    async with httpx.AsyncClient(timeout=10) as client:
+    async with httpx.AsyncClient() as client:
         people_data = await fetch_people_batch(client, 1000)
         async with async_session_maker() as session:
             try:
                 await save_people_batch(session, people_data)
             except Exception as e:
                 logger.error(f"Ошибка при сохранении данных: {e}")
-                raise
+                return
     logger.info("Загрузка начальных данных завершена")
 
 
